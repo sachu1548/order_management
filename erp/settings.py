@@ -87,14 +87,18 @@ WSGI_APPLICATION = 'erp.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 import os
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': os.environ.get('DATABASE_NAME'),
-        'USER': os.environ.get('DATABASE_USER'),
-        'PASSWORD': os.environ.get('DATABASE_PASSWORD'),
-        'HOST': os.environ.get('DATABASE_HOST'),
-        'PORT': os.environ.get('DATABASE_PORT'),
+        'NAME': os.environ.get('DATABASE_NAME', 'erp_db'),       # fallback for local
+        'USER': os.environ.get('DATABASE_USER', 'root'),        # fallback for local
+        'PASSWORD': os.environ.get('DATABASE_PASSWORD', ''),    # fallback for local
+        'HOST': os.environ.get('DATABASE_HOST', '127.0.0.1'),   # fallback for local
+        'PORT': os.environ.get('DATABASE_PORT', '3306'),        # fallback for local
+        'OPTIONS': {
+            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'"
+        },
     }
 }
 
