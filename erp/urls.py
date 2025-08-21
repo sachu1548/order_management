@@ -18,11 +18,18 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from django.http import JsonResponse
+
+# Root endpoint (health check / home page)
+def home(request):
+    return JsonResponse({"status": "ok", "message": "ERP API is running 🚀"})
 
 urlpatterns = [
+    path("", home),   # ✅ Root URL
     path("admin/", admin.site.urls),                  # Django Admin Dashboard
     path("api/auth/", include("users.urls")),         # Login/Register
     path("api/inventory/", include("inventory.urls")) # Products/Orders
 ]
+
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
