@@ -1,2 +1,2 @@
 release: python manage.py migrate
-web: gunicorn erp.wsgi
+web: gunicorn erp.wsgi --log-file -
